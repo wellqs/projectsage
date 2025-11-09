@@ -1,0 +1,18 @@
+name: sage
+#Sistema de Alerta e Gestão Escolar
+services:
+  app:
+    build:
+      context: .
+      target: development
+    container_name: sage-dev
+    ports:
+      - "5173:5173"
+    
+    volumes:
+      # 1. Mapa código local para /app
+      - .:/app
+      - /app/node_modules
+      
+    restart: unless-stopped
+
